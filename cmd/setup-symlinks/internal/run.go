@@ -1,17 +1,27 @@
 package internal
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
-
-	npminstall "github.com/paketo-buildpacks/npm-install"
 )
 
-func Run(executablePath, appDir string, symlinkResolver npminstall.SymlinkResolver) error {
+// Duplicates NODE_MODULES_CACHE from the root package: importing that package
+// would link packit and its dependencies into this binary (~70 MB).
+const nodeModulesCache = "node_modules_cache"
+
+type lockfile struct {
+	Packages map[string]struct {
+		Resolved string `json:"resolved"`
+		Link     bool   `json:"link"`
+	} `json:"packages"`
+}
+
+func Run(executablePath, appDir string) error {
 	fname := strings.Split(executablePath, "/")
 	layerPath := filepath.Join(fname[:len(fname)-2]...)
 	if filepath.IsAbs(executablePath) {
@@ -37,7 +47,7 @@ func Run(executablePath, appDir string, symlinkResolver npminstall.SymlinkResolv
 		return nil
 	}
 
-	err = resolveWorkspaceModules(symlinkResolver, appDir, layerPath)
+	err = resolveWorkspaceModules(appDir, layerPath)
 	if err != nil {
 		return err
 	}
@@ -47,12 +57,28 @@ func Run(executablePath, appDir string, symlinkResolver npminstall.SymlinkResolv
 		return err
 	}
 
-	cacheFolder := filepath.Join(os.TempDir(), npminstall.NODE_MODULES_CACHE)
+	cacheFolder := filepath.Join(os.TempDir(), nodeModulesCache)
 	return os.Mkdir(cacheFolder, os.ModePerm)
 }
 
-func resolveWorkspaceModules(symlinkResolver npminstall.SymlinkResolver, appDir, layerPath string) error {
-	lockFile, err := symlinkResolver.ParseLockfile(filepath.Join(appDir, "package-lock.json"))
+func parseLockfile(path string) (lockfile, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return lockfile{}, fmt.Errorf(`failed to open "package-lock.json": %w`, err)
+	}
+	defer file.Close()
+
+	var parsed lockfile
+	err = json.NewDecoder(file).Decode(&parsed)
+	if err != nil {
+		return lockfile{}, fmt.Errorf(`failed to parse "package-lock.json": %w`, err)
+	}
+
+	return parsed, nil
+}
+
+func resolveWorkspaceModules(appDir, layerPath string) error {
+	lockFile, err := parseLockfile(filepath.Join(appDir, "package-lock.json"))
 	if err != nil {
 		return err
 	}
