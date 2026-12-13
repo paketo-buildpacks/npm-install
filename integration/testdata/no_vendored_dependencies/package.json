@@ -12,5 +12,5 @@
     "express": "~5.2.1",
     "chalk-cli": "~3.0.0"
   },
-  "engines" : { "node" : "~>24" }
+  "engines" : { "node" : "~>26" }
 }
