@@ -1,0 +1,2 @@
+
+0f36808de6221150efdca5b32238d3781f41cacc	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/semver/-/semver-7.8.6.tgz","integrity":null,"time":1797253656397,"size":"0","metadata":{"time":1797253656397,"url":"http://registry.npmjs.org/semver/-/semver-7.8.6.tgz","reqHeaders":{},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"},"options":{"compress":true},"status":301}}

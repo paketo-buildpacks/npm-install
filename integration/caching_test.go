@@ -224,7 +224,7 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 					WithExtensions(
 						settings.Extensions.UbiNodejsExtension.Online,
 					).
-					WithEnv(map[string]string{"BP_NODE_VERSION": "~24"}).
+					WithEnv(map[string]string{"BP_NODE_VERSION": "~26"}).
 					WithBuildpacks(
 						settings.Buildpacks.NodeEngine.Online,
 						settings.Buildpacks.NPMInstall.Online,
@@ -256,7 +256,7 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 					WithExtensions(
 						settings.Extensions.UbiNodejsExtension.Online,
 					).
-					WithEnv(map[string]string{"BP_NODE_VERSION": "~22"}).
+					WithEnv(map[string]string{"BP_NODE_VERSION": "~24"}).
 					WithBuildpacks(
 						settings.Buildpacks.NodeEngine.Online,
 						settings.Buildpacks.NPMInstall.Online,
@@ -300,25 +300,38 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 			source, err = occam.Source(filepath.Join("testdata", "vendored"))
 			Expect(err).NotTo(HaveOccurred())
 
+			cpythonBuildpackOnline := ""
+			bpNpmIncludeBuildPython := "false"
+			npmInstallIndex := 1
+			if settings.Jammy {
+				cpythonBuildpackOnline = settings.Buildpacks.Cpython.Online
+				bpNpmIncludeBuildPython = "true"
+				npmInstallIndex = 2
+			}
+
 			build := pack.WithNoColor().Build.
 				WithPullPolicy(pullPolicy).
 				WithExtensions(
 					settings.Extensions.UbiNodejsExtension.Online,
 				).
 				WithBuildpacks(
+					cpythonBuildpackOnline,
 					settings.Buildpacks.NodeEngine.Online,
 					settings.Buildpacks.NPMInstall.Online,
 					settings.Buildpacks.BuildPlan.Online,
-				)
+				).
+				WithEnv(map[string]string{
+					"BP_NPM_INCLUDE_BUILD_PYTHON": bpNpmIncludeBuildPython,
+				})
 
 			firstImage, logs, err := build.Execute(name, source)
 			Expect(err).NotTo(HaveOccurred(), logs.String)
 
 			imageIDs[firstImage.ID] = struct{}{}
 
-			Expect(firstImage.Buildpacks).To(HaveLen(3))
-			Expect(firstImage.Buildpacks[1].Key).To(Equal(settings.Buildpack.ID))
-			Expect(firstImage.Buildpacks[1].Layers).To(HaveKey("launch-modules"))
+			Expect(firstImage.Buildpacks).To(HaveLen(npmInstallIndex + 2))
+			Expect(firstImage.Buildpacks[npmInstallIndex].Key).To(Equal(settings.Buildpack.ID))
+			Expect(firstImage.Buildpacks[npmInstallIndex].Layers).To(HaveKey("launch-modules"))
 
 			container, err := docker.Container.Run.
 				WithCommand("npm start").
@@ -336,9 +349,9 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 
 			imageIDs[secondImage.ID] = struct{}{}
 
-			Expect(secondImage.Buildpacks).To(HaveLen(3))
-			Expect(secondImage.Buildpacks[1].Key).To(Equal(settings.Buildpack.ID))
-			Expect(secondImage.Buildpacks[1].Layers).To(HaveKey("launch-modules"))
+			Expect(secondImage.Buildpacks).To(HaveLen(npmInstallIndex + 2))
+			Expect(secondImage.Buildpacks[npmInstallIndex].Key).To(Equal(settings.Buildpack.ID))
+			Expect(secondImage.Buildpacks[npmInstallIndex].Layers).To(HaveKey("launch-modules"))
 
 			container, err = docker.Container.Run.
 				WithCommand("npm start").
@@ -352,7 +365,7 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 			Eventually(container).Should(BeAvailable())
 
 			Expect(secondImage.ID).To(Equal(firstImage.ID))
-			Expect(secondImage.Buildpacks[1].Layers["launch-modules"].SHA).To(Equal(firstImage.Buildpacks[1].Layers["launch-modules"].SHA))
+			Expect(secondImage.Buildpacks[npmInstallIndex].Layers["launch-modules"].SHA).To(Equal(firstImage.Buildpacks[npmInstallIndex].Layers["launch-modules"].SHA))
 
 			Expect(logs).To(ContainLines(
 				fmt.Sprintf("%s%s 1.2.3", extenderBuildStr, settings.Buildpack.Name),
@@ -375,24 +388,37 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 			source, err = occam.Source(filepath.Join("testdata", "npm-cache"))
 			Expect(err).NotTo(HaveOccurred())
 
+			cpythonBuildpackOnline := ""
+			bpNpmIncludeBuildPython := "false"
+			npmInstallIndex := 1
+			if settings.Jammy {
+				cpythonBuildpackOnline = settings.Buildpacks.Cpython.Online
+				bpNpmIncludeBuildPython = "true"
+				npmInstallIndex = 2
+			}
+
 			build := pack.WithNoColor().Build.
 				WithPullPolicy(pullPolicy).
 				WithExtensions(
 					settings.Extensions.UbiNodejsExtension.Online,
 				).
 				WithBuildpacks(
+					cpythonBuildpackOnline,
 					settings.Buildpacks.NodeEngine.Online,
 					settings.Buildpacks.NPMInstall.Online,
 					settings.Buildpacks.BuildPlan.Online,
-				)
+				).
+				WithEnv(map[string]string{
+					"BP_NPM_INCLUDE_BUILD_PYTHON": bpNpmIncludeBuildPython,
+				})
 
 			firstImage, logs, err := build.Execute(name, source)
 			Expect(err).NotTo(HaveOccurred(), logs.String)
 
 			imageIDs[firstImage.ID] = struct{}{}
 
-			Expect(firstImage.Buildpacks).To(HaveLen(3))
-			Expect(firstImage.Buildpacks[1].Key).To(Equal(settings.Buildpack.ID))
+			Expect(firstImage.Buildpacks).To(HaveLen(npmInstallIndex + 2))
+			Expect(firstImage.Buildpacks[npmInstallIndex].Key).To(Equal(settings.Buildpack.ID))
 
 			container, err := docker.Container.Run.
 				WithCommand("npm start").
@@ -421,8 +447,8 @@ func testCaching(t *testing.T, context spec.G, it spec.S) {
 
 			imageIDs[secondImage.ID] = struct{}{}
 
-			Expect(secondImage.Buildpacks).To(HaveLen(3))
-			Expect(secondImage.Buildpacks[1].Key).To(Equal(settings.Buildpack.ID))
+			Expect(secondImage.Buildpacks).To(HaveLen(npmInstallIndex + 2))
+			Expect(secondImage.Buildpacks[npmInstallIndex].Key).To(Equal(settings.Buildpack.ID))
 
 			container, err = docker.Container.Run.
 				WithCommand("npm start").

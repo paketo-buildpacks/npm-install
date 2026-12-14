@@ -1,0 +1,2 @@
+
+c3daa755d68de4802f5a074a17db5d7905d68942	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/install-artifact-from-github","integrity":null,"time":1797253655769,"size":"0","metadata":{"time":1797253655768,"url":"http://registry.npmjs.org/install-artifact-from-github","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:36 GMT","location":"https://registry.npmjs.org/install-artifact-from-github"},"options":{"compress":true},"status":301}}

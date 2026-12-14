@@ -57,6 +57,8 @@ var settings struct {
 		UbiNodejsExtension string `json:"ubi-nodejs-extension"`
 		Cpython            string `json:"cpython"`
 	}
+
+	Jammy bool
 }
 
 func TestIntegration(t *testing.T) {
@@ -86,7 +88,8 @@ func TestIntegration(t *testing.T) {
 	builder, err := pack.Builder.Inspect.Execute()
 	Expect(err).NotTo(HaveOccurred())
 
-	isUbiBuilder := regexp.MustCompile(`ubi`).MatchString(builder.BuilderName)
+	isUbiBuilder := regexp.MustCompile(`ubi-?\d+`).MatchString(builder.BuilderName)
+	settings.Jammy = regexp.MustCompile(`jammy`).MatchString(builder.BuilderName)
 
 	if isUbiBuilder {
 		Expect(occam.NewDocker().Pull.Execute(settings.Config.UbiNodejsExtension)).To(Succeed())

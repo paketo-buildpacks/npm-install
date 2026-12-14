@@ -36,8 +36,10 @@ func testVendoredWithBinaries(t *testing.T, context spec.G, it spec.S) {
 			image     occam.Image
 			container occam.Container
 
-			name   string
-			source string
+			name                    string
+			source                  string
+			cpythonBuildpackOnline  string
+			bpNpmIncludeBuildPython string
 		)
 
 		it.Before(func() {
@@ -45,8 +47,13 @@ func testVendoredWithBinaries(t *testing.T, context spec.G, it spec.S) {
 			name, err = occam.RandomName()
 			Expect(err).NotTo(HaveOccurred())
 
+			bpNpmIncludeBuildPython = "false"
 			if settings.Extensions.UbiNodejsExtension.Online != "" {
 				pullPolicy = "always"
+			}
+			if settings.Jammy {
+				cpythonBuildpackOnline = settings.Buildpacks.Cpython.Online
+				bpNpmIncludeBuildPython = "true"
 			}
 		})
 
@@ -69,10 +76,14 @@ func testVendoredWithBinaries(t *testing.T, context spec.G, it spec.S) {
 					settings.Extensions.UbiNodejsExtension.Online,
 				).
 				WithBuildpacks(
+					cpythonBuildpackOnline,
 					settings.Buildpacks.NodeEngine.Online,
 					settings.Buildpacks.NPMInstall.Online,
 					settings.Buildpacks.BuildPlan.Online,
 				).
+				WithEnv(map[string]string{
+					"BP_NPM_INCLUDE_BUILD_PYTHON": bpNpmIncludeBuildPython,
+				}).
 				Execute(name, source)
 			Expect(err).NotTo(HaveOccurred(), logs.String)
 

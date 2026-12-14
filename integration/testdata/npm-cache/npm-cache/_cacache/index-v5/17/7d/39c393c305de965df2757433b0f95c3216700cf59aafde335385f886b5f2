@@ -1,0 +1,2 @@
+
+1a09c9b61f069d0af6376389e3edd727e098fd8d	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/isexe","integrity":null,"time":1797253656266,"size":"0","metadata":{"time":1797253656266,"url":"http://registry.npmjs.org/isexe","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/isexe"},"options":{"compress":true},"status":301}}

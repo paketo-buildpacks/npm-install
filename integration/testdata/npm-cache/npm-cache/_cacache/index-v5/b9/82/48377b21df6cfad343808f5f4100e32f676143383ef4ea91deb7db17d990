@@ -1,0 +1,2 @@
+
+9b2e07c7351567b1c902bd579e0ce230825e6aeb	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/abbrev","integrity":null,"time":1797253656266,"size":"0","metadata":{"time":1797253656266,"url":"http://registry.npmjs.org/abbrev","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/abbrev"},"options":{"compress":true},"status":301}}

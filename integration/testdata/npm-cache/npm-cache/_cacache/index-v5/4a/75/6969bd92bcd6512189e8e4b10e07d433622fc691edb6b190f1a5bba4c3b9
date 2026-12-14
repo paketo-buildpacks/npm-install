@@ -1,0 +1,2 @@
+
+6bc1d01605eea305d5cae8c6c12e1874abf634b3	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/nopt","integrity":null,"time":1797253656157,"size":"0","metadata":{"time":1797253656157,"url":"http://registry.npmjs.org/nopt","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/nopt"},"options":{"compress":true},"status":301}}

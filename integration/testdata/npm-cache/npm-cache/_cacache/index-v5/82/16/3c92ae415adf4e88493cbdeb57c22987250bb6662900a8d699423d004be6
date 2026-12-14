@@ -1,0 +1,2 @@
+
+c9ef8063774baba0f95524be08cf977f3f86462e	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/undici/-/undici-8.14.1.tgz","integrity":null,"time":1797253656364,"size":"0","metadata":{"time":1797253656364,"url":"http://registry.npmjs.org/undici/-/undici-8.14.1.tgz","reqHeaders":{},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/undici/-/undici-8.14.1.tgz"},"options":{"compress":true},"status":301}}

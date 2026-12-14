@@ -1,0 +1,2 @@
+
+c91de8ec758ed42f1fbd8d804631c558a47b8a98	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/picomatch","integrity":null,"time":1797253656267,"size":"0","metadata":{"time":1797253656267,"url":"http://registry.npmjs.org/picomatch","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/picomatch"},"options":{"compress":true},"status":301}}

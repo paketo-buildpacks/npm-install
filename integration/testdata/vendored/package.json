@@ -10,13 +10,13 @@
   "dependencies": {
     "chalk-cli": "~3.0.0",
     "node-pre-gyp": "0.16.x",
-    "re2": "1.x.x"
+    "re2": "^1.27.2"
   },
   "repository": {
     "type": "git",
     "url": ""
   },
   "engines": {
-    "node": "~24"
+    "node": "~26"
   }
 }

@@ -1,0 +1,2 @@
+
+daa84254a00eff0aeba49ebbe5266c237d4d11db	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/exponential-backoff","integrity":null,"time":1797253656177,"size":"0","metadata":{"time":1797253656177,"url":"http://registry.npmjs.org/exponential-backoff","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/exponential-backoff"},"options":{"compress":true},"status":301}}
