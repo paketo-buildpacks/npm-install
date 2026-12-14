@@ -1,0 +1,2 @@
+
+ebd74fe9825ebfec4c141d16886ce6d8a9dc3d04	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/tar","integrity":null,"time":1797253656154,"size":"0","metadata":{"time":1797253656154,"url":"http://registry.npmjs.org/tar","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/tar"},"options":{"compress":true},"status":301}}

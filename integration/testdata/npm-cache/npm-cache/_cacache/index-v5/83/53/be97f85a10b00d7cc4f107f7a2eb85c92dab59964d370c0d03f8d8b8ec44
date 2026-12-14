@@ -1,0 +1,2 @@
+
+26fa675ec11f62d2fd6ce24a072ebda8a5d8b6f4	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/tinyglobby","integrity":null,"time":1797253656172,"size":"0","metadata":{"time":1797253656172,"url":"http://registry.npmjs.org/tinyglobby","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/tinyglobby"},"options":{"compress":true},"status":301}}

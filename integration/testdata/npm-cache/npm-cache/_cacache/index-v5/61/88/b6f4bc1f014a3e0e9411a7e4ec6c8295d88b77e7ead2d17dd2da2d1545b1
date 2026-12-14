@@ -1,0 +1,2 @@
+
+e7fc945820e23635c9c69b94c756a36585eb04f1	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/env-paths","integrity":null,"time":1797253656169,"size":"0","metadata":{"time":1797253656169,"url":"http://registry.npmjs.org/env-paths","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:37 GMT","location":"https://registry.npmjs.org/env-paths"},"options":{"compress":true},"status":301}}

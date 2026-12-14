@@ -1,0 +1,2 @@
+
+54854968d3bd05a53d2d0655b7baa50d2110a9f7	{"key":"make-fetch-happen:request-cache:http://registry.npmjs.org/node-gyp","integrity":null,"time":1797253655745,"size":"0","metadata":{"time":1797253655744,"url":"http://registry.npmjs.org/node-gyp","reqHeaders":{"accept":"application/json"},"resHeaders":{"content-type":"text/plain;charset=UTF-8","date":"Mon, 14 Dec 2026 13:07:36 GMT","location":"https://registry.npmjs.org/node-gyp"},"options":{"compress":true},"status":301}}
