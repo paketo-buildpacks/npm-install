@@ -99,7 +99,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 		err := resolver.Resolve(filepath.Join(appDir, "package-lock.json"), layerDir)
 		Expect(err).NotTo(HaveOccurred())
 
-		err = internal.Run(executablePath, appDir, resolver)
+		err = internal.Run(executablePath, appDir)
 		Expect(err).NotTo(HaveOccurred())
 
 		link, err := os.Readlink(filepath.Join(tmpDir, "node_modules"))
@@ -116,7 +116,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 			err := resolver.Resolve(filepath.Join(appDir, "package-lock.json"), layerDir)
 			Expect(err).NotTo(HaveOccurred())
 
-			err = internal.Run(executablePath, appDir, resolver)
+			err = internal.Run(executablePath, appDir)
 			Expect(err).NotTo(HaveOccurred())
 
 			link, err := os.Readlink(filepath.Join(tmpDir, "node_modules"))
@@ -135,7 +135,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 			err := resolver.Resolve(filepath.Join(appDir, "package-lock.json"), layerDir)
 			Expect(err).NotTo(HaveOccurred())
 
-			err = internal.Run(executablePath, appDir, resolver)
+			err = internal.Run(executablePath, appDir)
 			Expect(err).NotTo(HaveOccurred())
 
 			link, err := os.Readlink(filepath.Join(tmpDir, "non-existing-tempdir", "node_modules"))
@@ -149,7 +149,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 			err := resolver.Resolve(filepath.Join(appDir, "package-lock.json"), layerDir)
 			Expect(err).NotTo(HaveOccurred())
 
-			err = internal.Run(executablePath, appDir, resolver)
+			err = internal.Run(executablePath, appDir)
 			Expect(err).NotTo(HaveOccurred())
 
 			link, err := os.Readlink(filepath.Join(appDir, "src", "packages", "module-1"))
@@ -184,7 +184,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 			err = os.RemoveAll(filepath.Join(appDir, "module-5"))
 			Expect(err).NotTo(HaveOccurred())
 
-			err = internal.Run(executablePath, appDir, resolver)
+			err = internal.Run(executablePath, appDir)
 			Expect(err).NotTo(HaveOccurred())
 
 			link, err := os.Readlink(filepath.Join(appDir, "src", "packages", "module-1"))
@@ -219,7 +219,7 @@ func testRun(t *testing.T, context spec.G, it spec.S) {
 			})
 
 			it("returns an error", func() {
-				err := internal.Run(executablePath, appDir, resolver)
+				err := internal.Run(executablePath, appDir)
 				Expect(err).To(MatchError(ContainSubstring("permission denied")))
 			})
 		})
